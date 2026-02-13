@@ -1,51 +1,171 @@
 body {
+  margin: 0;
   background: linear-gradient(135deg, #ffdde1, #ee9ca7);
   height: 100vh;
+
   display: flex;
   justify-content: center;
   align-items: center;
+
   font-family: Arial, sans-serif;
+  overflow: hidden;
+  position: relative;
 }
 
 .card {
   background: white;
-  padding: 30px;
-  border-radius: 16px;
+  width: 45%;
+  height: 45%;
+  max-width: 900px;
+  max-height: 700px;
+
+  border-radius: 24px;
   text-align: center;
-  width: 320px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding: 40px;
+  z-index: 2;
 }
 
 h1 {
-  margin-bottom: 10px;
+  font-size: 42px;
+  margin-bottom: 20px;
 }
 
 p {
-  font-size: 16px;
+  font-size: 20px;
+  margin: 10px 0;
 }
 
 button {
-  margin-top: 20px;
-  padding: 12px 20px;
-  font-size: 16px;
+  margin-top: 25px;
+  padding: 14px 28px;
+  font-size: 18px;
   border: none;
-  border-radius: 25px;
+  border-radius: 30px;
   background: #ff4d6d;
   color: white;
   cursor: pointer;
+  transition: 0.3s;
 }
 
 button:hover {
   background: #e63950;
+  transform: scale(1.05);
 }
 
 .gif {
-  width: 100%;
-  border-radius: 12px;
-  margin-top: 15px;
+  width: 60%;
+  max-width: 400px;
+  margin-top: 20px;
+  border-radius: 16px;
 }
 
 .small {
-  font-size: 13px;
+  font-size: 14px;
   color: gray;
+  margin-top: 15px;
+}
+
+.sticker {
+  position: absolute;
+  z-index: 1;
+
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+
+  width: clamp(90px, 12vw, 260px);
+  height: auto;
+
+  transition: transform 0.3s ease;
+
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.15));
+}
+
+.sticker:hover {
+  transform: scale(1.08) rotate(2deg);
+}
+
+.love-letters {
+  top: 6%;
+  left: 6%;
+  animation: float 4s ease-in-out infinite alternate;
+}
+
+.banner {
+  top: 3%;
+  right: 6%;
+  animation: float 5s ease-in-out infinite alternate;
+}
+
+.love {
+  bottom: 5%;
+  left: 8%;
+  animation: float 3s ease-in-out infinite alternate;
+}
+
+.heart {
+  bottom: 6%;
+  right: 5%;
+  animation: float 6s ease-in-out infinite alternate;
+}
+
+.broken-heart {
+  top: 6%;
+  left: 7%;
+  animation: float 4s ease-in-out infinite alternate;
+}
+
+.break-up {
+  top: 6%;
+  right: 6%;
+  animation: shake 0.4s infinite alternate;
+}
+
+.valentine {
+  bottom: 7%;
+  left: 10%;
+  animation: float 5s ease-in-out infinite alternate;
+}
+
+.cupid {
+  bottom: 6%;
+  right: 8%;
+  animation: float 3s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to   { transform: translateY(10px); }
+}
+
+@keyframes shake {
+  from { transform: translateX(-3px); }
+  to   { transform: translateX(3px); }
+}
+
+@media (max-width: 900px) {
+  .card {
+    width: 85%;
+    height: auto;
+  }
+
+  .sticker {
+    width: clamp(70px, 18vw, 160px);
+    opacity: 0.9;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  p {
+    font-size: 16px;
+  }
 }
